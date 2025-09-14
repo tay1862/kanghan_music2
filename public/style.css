@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #121212;
+    --primary-surface-color: #1E1E1E;
+    --secondary-surface-color: #2a2a2a;
+    --primary-text-color: #E0E0E0;
+    --secondary-text-color: #B0B0B0;
+    --accent-color: #1DB954; /* Spotify Green */
+    --danger-color: #D93025;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: 'Noto Sans Lao', sans-serif; background-color: var(--bg-color); color: var(--primary-text-color); }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 1rem; }
+header h1 { text-align: center; margin-bottom: 1rem; }
+.admin-section { text-align: center; margin-bottom: 1.5rem; }
+#adminLoginButton { background: none; border: 1px solid var(--secondary-text-color); color: var(--secondary-text-color); padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; transition: all 0.2s; }
+#adminLoginButton:hover, #adminLoginButton.admin-logged-in { border-color: var(--accent-color); color: var(--accent-color); }
+
+.search-wrapper { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+#searchInput { flex-grow: 1; padding: 0.75rem; border: 1px solid var(--secondary-surface-color); border-radius: 8px; background-color: var(--primary-surface-color); color: var(--primary-text-color); font-size: 1rem; }
+#searchButton { padding: 0.75rem 1.5rem; border: none; border-radius: 8px; background-color: var(--accent-color); color: white; font-weight: bold; cursor: pointer; transition: background-color 0.2s; font-family: 'Noto Sans Lao', sans-serif; }
+
+.main-content { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+.player-wrapper { 
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+#player-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10; /* Make sure it's on top of the player */
+}
+
+#youtube-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.player-and-queue { display: flex; flex-direction: column; }
+
+.queue-container { background-color: var(--primary-surface-color); padding: 1.5rem; border-radius: 12px; flex-grow: 1; }
+.results-container { background-color: var(--primary-surface-color); padding: 1.5rem; border-radius: 12px; }
+h2 { margin-bottom: 1rem; border-bottom: 1px solid var(--secondary-surface-color); padding-bottom: 0.5rem; color: var(--secondary-text-color); font-size: 1.2rem; }
+
+#nowPlayingCard { display: flex; align-items: center; gap: 1rem; }
+#nowPlayingCard img { width: 80px; height: 60px; object-fit: cover; border-radius: 4px; }
+#nowPlayingCard p { font-style: italic; }
+
+#queueList, #resultsList { max-height: 50vh; overflow-y: auto; }
+
+.list-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem; border-radius: 8px; transition: background-color 0.2s; }
+.list-item:hover { background-color: var(--secondary-surface-color); }
+.list-item img { width: 80px; height: 60px; object-fit: cover; border-radius: 4px; }
+.list-item .info { flex-grow: 1; }
+.list-item .info .title { font-weight: bold; }
+.list-item .info .channel { font-size: 0.8rem; color: var(--secondary-text-color); }
+
+.action-button { background-color: var(--accent-color); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-size: 1.5rem; line-height: 40px; text-align: center; }
+.delete-button { background-color: var(--danger-color); }
+
+@media (max-width: 768px) {
+    .main-content { grid-template-columns: 1fr; }
+    #resultsList { max-height: 30vh; }
+}

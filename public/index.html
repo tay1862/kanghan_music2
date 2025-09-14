@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanghan Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kanghan Music</h1>
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="ພິມຊື່ເພງເພື່ອເພີ່ມເຂົ້າຄິວ...">
+                <button id="searchButton">ຄົ້ນຫາ</button>
+            </div>
+            <div class="admin-section">
+                <button id="adminLoginButton">ເຂົ້າສູ່ລະບົບຜູ້ດູແລ</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="player-and-queue">
+                <div class="player-wrapper">
+                    <div id="youtube-player"></div>
+                    <div id="player-overlay"></div>
+                </div>
+                <h3>ທ່ານບໍ່ສາມາດທີ່ຂະກົດຫຍຸດເພງໄດ້ ເພງຈະຫລິ້ນຕາມຄິວ</h3>
+
+                <div id="queueContainer" class="queue-container">
+                    <h2>ລາຍການຄິວ</h2>
+                    <div id="queueList"></div>
+                </div>
+            </div>
+
+            <div id="searchResults" class="results-container">
+                <h2>ຜົນການຄົ້ນຫາ</h2>
+                <div id="resultsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
